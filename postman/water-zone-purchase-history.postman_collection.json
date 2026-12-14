@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Water Zone Management - Purchase History API",
+    "description": "Postman collection for Purchase History management endpoints (all POST, Bearer token auth).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "purchaseId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "AddPurchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"purchase\": \"PO-2026-001\",\n  \"supplierName\": \"Aqua Tech Suppliers\",\n  \"supplierContact\": \"9876543210\",\n  \"purchaseDate\": \"2026-12-06\",\n  \"products\": [\n    {\n      \"productName\": \"Aqua Imploder Pro 500\",\n      \"variantName\": \"500 LPH Standard\",\n      \"quantity\": 2,\n      \"unitPrice\": 30000,\n      \"taxAmount\": 10800,\n      \"totalAmount\": 70800\n    }\n  ],\n  \"totalQuantity\": 2,\n  \"subtotal\": 70800,\n  \"notes\": \"Monthly stock replenishment\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/purchases/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["purchases", "add"]
+        }
+      }
+    },
+    {
+      "name": "EditPurchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"purchaseId\": 1,\n  \"supplierName\": \"Aqua Tech Suppliers Pvt Ltd\",\n  \"notes\": \"Updated supplier name\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/purchases/update",
+          "host": ["{{baseUrl}}"],
+          "path": ["purchases", "update"]
+        }
+      }
+    },
+    {
+      "name": "Purchasedetails",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"purchaseId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/purchases/details",
+          "host": ["{{baseUrl}}"],
+          "path": ["purchases", "details"]
+        }
+      }
+    },
+    {
+      "name": "GetAllPurchases",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromDate\": \"2026-12-01\",\n  \"toDate\": \"2026-12-31\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/purchases/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["purchases", "list"]
+        }
+      }
+    },
+    {
+      "name": "DeletePurchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"purchaseId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/purchases/delete",
+          "host": ["{{baseUrl}}"],
+          "path": ["purchases", "delete"]
+        }
+      }
+    }
+  ]
+}

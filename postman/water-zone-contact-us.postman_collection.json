@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "Water Zone Management - Contact Us API",
+    "description": "Postman collection for Contact Us inquiry submission and management endpoints (all POST).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "contactId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "AddContactUs (Public - No Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"intrestedname\": \"Aqua Imploder Pro 500\",\n  \"name\": \"Suresh Babu\",\n  \"mobile\": \"9876543210\",\n  \"needhelpname\": \"Product Quotation & Installation\",\n  \"email\": \"suresh@example.com\",\n  \"notes\": \"Looking for residential apartment installation\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/contact-us/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["contact-us", "add"]
+        }
+      }
+    },
+    {
+      "name": "GetAllContactUs",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromDate\": \"2026-12-01\",\n  \"toDate\": \"2026-12-31\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/contact-us/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["contact-us", "list"]
+        }
+      }
+    },
+    {
+      "name": "DeleteContactUs",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"contactId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/contact-us/delete",
+          "host": ["{{baseUrl}}"],
+          "path": ["contact-us", "delete"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "Water Zone Management - Dealer Purchases API",
+    "description": "Postman collection for Dealer Products Sale History endpoints (all POST, admin Bearer token auth).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "dealerId", "value": "2", "type": "string" },
+    { "key": "saleId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "CreateDealerPurchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dealerId\": 2,\n  \"purchaseDate\": \"2026-12-12\",\n  \"products\": [\n    {\n      \"productId\": 1,\n      \"variantId\": \"1\",\n      \"productName\": \"Aqua Imploder Pro 500\",\n      \"variantName\": \"500 LPH Standard\",\n      \"quantity\": 2,\n      \"unitPrice\": 40000,\n      \"totalAmount\": 80000\n    }\n  ],\n  \"subtotal\": 80000,\n  \"discountAmount\": 5000,\n  \"taxAmount\": 13500,\n  \"totalAmount\": 88500,\n  \"paidAmount\": 50000,\n  \"pendingAmount\": 38500,\n  \"paymentStatus\": \"partially_paid\",\n  \"paymentMethod\": \"bank_transfer\",\n  \"paymentDate\": \"2026-12-12\",\n  \"remarks\": \"Initial dealer stock order\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/dealer-purchases/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["dealer-purchases", "add"]
+        }
+      }
+    },
+    {
+      "name": "UpdateDealerPurchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"saleId\": 1,\n  \"paidAmount\": 88500,\n  \"pendingAmount\": 0,\n  \"paymentStatus\": \"paid\",\n  \"paymentMethod\": \"upi\",\n  \"paymentDate\": \"2026-12-12\",\n  \"remarks\": \"Balance settled\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/dealer-purchases/update",
+          "host": ["{{baseUrl}}"],
+          "path": ["dealer-purchases", "update"]
+        }
+      }
+    },
+    {
+      "name": "GetDealerPurchaseDetails",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"saleId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/dealer-purchases/details",
+          "host": ["{{baseUrl}}"],
+          "path": ["dealer-purchases", "details"]
+        }
+      }
+    },
+    {
+      "name": "GetAllDealerPurchases",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromDate\": \"2026-12-01\",\n  \"toDate\": \"2026-12-31\",\n  \"dealerId\": 2\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/dealer-purchases/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["dealer-purchases", "list"]
+        }
+      }
+    },
+    {
+      "name": "DeleteDealerPurchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"saleId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/dealer-purchases/delete",
+          "host": ["{{baseUrl}}"],
+          "path": ["dealer-purchases", "delete"]
+        }
+      }
+    }
+  ]
+}

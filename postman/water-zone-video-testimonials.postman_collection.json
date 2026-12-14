@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "Water Zone Management - Video Testimonials API",
+    "description": "Postman collection for Video Testimonial management and public website endpoints (all POST).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "testimonialId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "GetAllWebsiteTestimonials (Public - No Token)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/testimonials/website/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["testimonials", "website", "list"]
+        }
+      }
+    },
+    {
+      "name": "AddTestimonial",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"videoname\": \"Customer Review - Aqua Imploder Pro\",\n  \"videourl\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/testimonials/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["testimonials", "add"]
+        }
+      }
+    },
+    {
+      "name": "EditTestimonial",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testimonialId\": 1,\n  \"videoname\": \"Updated Customer Review - Aqua Imploder Pro\",\n  \"videourl\": \"https://www.youtube.com/watch?v=dQw4w9WgXcQ\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/testimonials/update",
+          "host": ["{{baseUrl}}"],
+          "path": ["testimonials", "update"]
+        }
+      }
+    },
+    {
+      "name": "GetAllTestimonials",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromDate\": \"2026-12-01\",\n  \"toDate\": \"2026-12-31\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/testimonials/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["testimonials", "list"]
+        }
+      }
+    },
+    {
+      "name": "DeleteTestimonial",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"testimonialId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/testimonials/delete",
+          "host": ["{{baseUrl}}"],
+          "path": ["testimonials", "delete"]
+        }
+      }
+    }
+  ]
+}

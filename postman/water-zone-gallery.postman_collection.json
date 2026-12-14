@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "Water Zone Management - Gallery API",
+    "description": "Postman collection for Gallery image management with compression and public active images endpoint (all POST).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "imageId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "GetActiveImages (Public - No Token)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/gallery/active",
+          "host": ["{{baseUrl}}"],
+          "path": ["gallery", "active"]
+        }
+      }
+    },
+    {
+      "name": "AddImage",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "imagename", "value": "Water Zone Installation Site", "type": "text" },
+            { "key": "status", "value": "active", "type": "text" },
+            { "key": "image", "type": "file", "src": "" }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gallery/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["gallery", "add"]
+        }
+      }
+    },
+    {
+      "name": "EditImage",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "imageId", "value": "1", "type": "text" },
+            { "key": "imagename", "value": "Updated Installation Site", "type": "text" },
+            { "key": "status", "value": "active", "type": "text" },
+            { "key": "image", "type": "file", "src": "" }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gallery/update",
+          "host": ["{{baseUrl}}"],
+          "path": ["gallery", "update"]
+        }
+      }
+    },
+    {
+      "name": "GetAllImages",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"active\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gallery/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["gallery", "list"]
+        }
+      }
+    },
+    {
+      "name": "UpdateImageStatus (Admin Only)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"imageId\": 1,\n  \"status\": \"inactive\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gallery/status",
+          "host": ["{{baseUrl}}"],
+          "path": ["gallery", "status"]
+        }
+      }
+    },
+    {
+      "name": "DeleteImage",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"imageId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gallery/delete",
+          "host": ["{{baseUrl}}"],
+          "path": ["gallery", "delete"]
+        }
+      }
+    }
+  ]
+}

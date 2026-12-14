@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Water Zone Management - Group Purchases API",
+    "description": "Postman collection for Group Purchase management endpoints with automatic per-customer invoice creation/update (all POST, Bearer token auth).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "groupPurchaseId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "AddGroupPurchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"groupName\": \"Anna Nagar Apartment Group Order\",\n  \"groupDate\": \"2026-12-04\",\n  \"status\": \"confirmed\",\n  \"remarks\": \"Bulk residential community order\",\n  \"productList\": [\n    {\n      \"customerId\": 1,\n      \"discountType\": \"percentage\",\n      \"discountValue\": 10,\n      \"taxPercentage\": 18,\n      \"invoiceType\": \"product\",\n      \"paymentStatus\": \"unpaid\",\n      \"paymentMethod\": \"upi\",\n      \"items\": [\n        {\n          \"productId\": 1,\n          \"itemName\": \"Aqua Imploder Pro 500\",\n          \"quantity\": 1,\n          \"unitPrice\": 45000,\n          \"total\": 45000\n        }\n      ]\n    },\n    {\n      \"customerId\": 2,\n      \"discountType\": \"fixed\",\n      \"discountValue\": 3000,\n      \"taxPercentage\": 18,\n      \"invoiceType\": \"product\",\n      \"paymentStatus\": \"paid\",\n      \"paymentMethod\": \"bank_transfer\",\n      \"items\": [\n        {\n          \"productId\": 1,\n          \"itemName\": \"Aqua Imploder Pro 500\",\n          \"quantity\": 2,\n          \"unitPrice\": 45000,\n          \"total\": 90000\n        }\n      ]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/group-purchases/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["group-purchases", "add"]
+        }
+      }
+    },
+    {
+      "name": "EditGroupPurchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"groupPurchaseId\": 1,\n  \"groupName\": \"Anna Nagar Apartment Group Order - Revised\",\n  \"status\": \"completed\",\n  \"remarks\": \"Updated quantities and discounts\",\n  \"productList\": [\n    {\n      \"customerId\": 1,\n      \"discountType\": \"fixed\",\n      \"discountValue\": 5000,\n      \"taxPercentage\": 18,\n      \"invoiceType\": \"product\",\n      \"paymentStatus\": \"paid\",\n      \"paymentMethod\": \"upi\",\n      \"items\": [\n        {\n          \"productId\": 1,\n          \"itemName\": \"Aqua Imploder Pro 500\",\n          \"quantity\": 1,\n          \"unitPrice\": 45000,\n          \"total\": 45000\n        }\n      ]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/group-purchases/update",
+          "host": ["{{baseUrl}}"],
+          "path": ["group-purchases", "update"]
+        }
+      }
+    },
+    {
+      "name": "GroupPurchaseDetails",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"groupPurchaseId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/group-purchases/details",
+          "host": ["{{baseUrl}}"],
+          "path": ["group-purchases", "details"]
+        }
+      }
+    },
+    {
+      "name": "GetAllGroupPurchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromDate\": \"2026-12-01\",\n  \"toDate\": \"2026-12-31\",\n  \"status\": \"confirmed\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/group-purchases/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["group-purchases", "list"]
+        }
+      }
+    },
+    {
+      "name": "DeleteGroupPurchase",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"groupPurchaseId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/group-purchases/delete",
+          "host": ["{{baseUrl}}"],
+          "path": ["group-purchases", "delete"]
+        }
+      }
+    }
+  ]
+}

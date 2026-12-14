@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Water Zone Management - Services API",
+    "description": "Postman collection for Service management endpoints (all POST, Bearer token auth).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "serviceId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "AddService",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": 1,\n  \"customerName\": \"Ramesh Kumar\",\n  \"invoiceId\": 100000,\n  \"serviceType\": \"maintenance\",\n  \"serviceTitle\": \"Annual Water Imploder Service\",\n  \"description\": \"Routine filter and pressure check\",\n  \"serviceDate\": \"2026-12-03\",\n  \"serviceCharge\": 1500,\n  \"nextServiceDate\": \"2027-06-03\",\n  \"priority\": \"medium\",\n  \"status\": \"pending\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/services/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["services", "add"]
+        }
+      }
+    },
+    {
+      "name": "UpdateService",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"serviceId\": 1,\n  \"serviceCharge\": 1800,\n  \"priority\": \"high\",\n  \"status\": \"completed\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/services/update",
+          "host": ["{{baseUrl}}"],
+          "path": ["services", "update"]
+        }
+      }
+    },
+    {
+      "name": "GetServiceDetails",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"serviceId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/services/details",
+          "host": ["{{baseUrl}}"],
+          "path": ["services", "details"]
+        }
+      }
+    },
+    {
+      "name": "GetAllServices",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromDate\": \"2026-12-01\",\n  \"toDate\": \"2026-12-31\",\n  \"status\": \"pending\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/services/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["services", "list"]
+        }
+      }
+    },
+    {
+      "name": "DeleteService",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"serviceId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/services/delete",
+          "host": ["{{baseUrl}}"],
+          "path": ["services", "delete"]
+        }
+      }
+    }
+  ]
+}

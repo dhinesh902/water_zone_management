@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Water Zone Management - FollowUps API",
+    "description": "Postman collection for Follow-Up management endpoints (all POST, Bearer token auth).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "followUpId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "AddFollowup",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": 1,\n  \"customerName\": \"Ramesh Kumar\",\n  \"followUpType\": \"quotation\",\n  \"description\": \"Follow up on Aqua Imploder quotation\",\n  \"followUpDate\": \"2026-12-05\",\n  \"followUpTime\": \"11:00 AM\",\n  \"priority\": \"high\",\n  \"status\": \"pending\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/followups/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["followups", "add"]
+        }
+      }
+    },
+    {
+      "name": "EditFollowup",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"followUpId\": 1,\n  \"status\": \"completed\",\n  \"priority\": \"medium\",\n  \"description\": \"Customer confirmed order\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/followups/update",
+          "host": ["{{baseUrl}}"],
+          "path": ["followups", "update"]
+        }
+      }
+    },
+    {
+      "name": "GetFollowupDetails",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"followUpId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/followups/details",
+          "host": ["{{baseUrl}}"],
+          "path": ["followups", "details"]
+        }
+      }
+    },
+    {
+      "name": "GetAllFollowups",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromDate\": \"2026-12-01\",\n  \"toDate\": \"2026-12-31\",\n  \"status\": \"pending\",\n  \"priority\": \"high\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/followups/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["followups", "list"]
+        }
+      }
+    },
+    {
+      "name": "DeleteFollowup",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"followUpId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/followups/delete",
+          "host": ["{{baseUrl}}"],
+          "path": ["followups", "delete"]
+        }
+      }
+    }
+  ]
+}

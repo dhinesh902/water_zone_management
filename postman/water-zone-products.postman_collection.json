@@ -1,0 +1,219 @@
+{
+  "info": {
+    "name": "Water Zone Management - Products API",
+    "description": "Postman collection for Product management endpoints (all POST, Bearer token auth).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "AddProduct",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res && res.data && res.data.id) {",
+              "  pm.collectionVariables.set('productId', String(res.data.id));",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productName\": \"Aqua Imploder Pro 500\",\n  \"productCode\": \"WZ-IMP-500\",\n  \"brand\": \"Water Zone\",\n  \"category\": \"Water Treatment\",\n  \"description\": \"Industrial grade water imploder system for commercial and residential tanks.\",\n  \"shortDescription\": \"Commercial water imploder system\",\n  \"productImages\": [\n    \"https://example.com/images/imploder-front.jpg\",\n    \"https://example.com/images/imploder-side.jpg\"\n  ],\n  \"basePrice\": 45000,\n  \"taxIncluded\": true,\n  \"installationType\": \"Wall Mounted / Inline\",\n  \"specifications\": {\n    \"tdsMin\": 100,\n    \"tdsMax\": 2500,\n    \"tankCapacityMin\": 500,\n    \"tankCapacityMax\": 10000,\n    \"circulationSystem\": true,\n    \"pumpIncluded\": true,\n    \"timerIncluded\": true,\n    \"pretreatmentIncluded\": false\n  },\n  \"warranty\": {\n    \"imploderWarranty\": 5,\n    \"controlPanelWarranty\": 2,\n    \"warrantyUnit\": \"Years\"\n  },\n  \"features\": [\n    \"Low maintenance\",\n    \"Automatic timer control\",\n    \"Energy efficient pump\"\n  ],\n  \"variants\": [\n    {\n      \"variantName\": \"500 LPH Standard\",\n      \"modelNumber\": \"WZ-500-STD\",\n      \"equivalentDiameter\": \"25 mm\",\n      \"tdsMax\": 2000,\n      \"tankCapacity\": 5000,\n      \"price\": 45000,\n      \"taxIncluded\": true,\n      \"status\": \"active\"\n    },\n    {\n      \"variantName\": \"1000 LPH Heavy Duty\",\n      \"modelNumber\": \"WZ-1000-HD\",\n      \"equivalentDiameter\": \"40 mm\",\n      \"tdsMax\": 2500,\n      \"tankCapacity\": 10000,\n      \"price\": 72000,\n      \"taxIncluded\": true,\n      \"status\": \"active\"\n    }\n  ],\n  \"status\": \"active\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["products", "add"]
+        }
+      }
+    },
+    {
+      "name": "EditProduct",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": 1,\n  \"productName\": \"Aqua Imploder Pro 500 V2\",\n  \"basePrice\": 48000,\n  \"status\": \"active\",\n  \"warranty\": {\n    \"imploderWarranty\": 6,\n    \"controlPanelWarranty\": 2,\n    \"warrantyUnit\": \"Years\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/update",
+          "host": ["{{baseUrl}}"],
+          "path": ["products", "update"]
+        }
+      }
+    },
+    {
+      "name": "ProductDetails",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/details",
+          "host": ["{{baseUrl}}"],
+          "path": ["products", "details"]
+        }
+      }
+    },
+    {
+      "name": "GetAllProducts",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"active\",\n  \"category\": \"Water Treatment\",\n  \"brand\": \"Water Zone\",\n  \"search\": \"Imploder\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["products", "list"]
+        }
+      }
+    },
+    {
+      "name": "DeleteProduct",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/delete",
+          "host": ["{{baseUrl}}"],
+          "path": ["products", "delete"]
+        }
+      }
+    },
+    {
+      "name": "UploadProductThumbnailImage",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "thumbnail",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/upload-thumbnail",
+          "host": ["{{baseUrl}}"],
+          "path": ["products", "upload-thumbnail"]
+        }
+      }
+    },
+    {
+      "name": "UploadProductImages",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "images",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/products/upload-images",
+          "host": ["{{baseUrl}}"],
+          "path": ["products", "upload-images"]
+        }
+      }
+    }
+  ]
+}

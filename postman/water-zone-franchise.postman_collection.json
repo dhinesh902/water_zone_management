@@ -1,0 +1,266 @@
+{
+  "info": {
+    "name": "Water Zone Management - Franchise API",
+    "description": "Postman collection for Franchise user management and Franchise Products Sale History endpoints (all POST).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "franchiseId", "value": "3", "type": "string" },
+    { "key": "saleId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Franchise Account",
+      "item": [
+        {
+          "name": "FranchiseLogin (Public)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.data && res.data.token) {",
+                  "  pm.collectionVariables.set('token', res.data.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"franchise@waterzone.com\",\n  \"password\": \"Franchise@123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/franchise/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "franchise", "login"]
+            }
+          }
+        },
+        {
+          "name": "CreateFranchise (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"South Zone Franchise\",\n  \"email\": \"franchise@waterzone.com\",\n  \"mobile\": \"9876512345\",\n  \"password\": \"Franchise@123\",\n  \"status\": \"active\",\n  \"companyName\": \"South Zone Water Solutions\",\n  \"contactPerson\": \"Karthik\",\n  \"alternateMobile\": \"9876512346\",\n  \"address\": \"78 OMR Road\",\n  \"city\": \"Chennai\",\n  \"state\": \"Tamil Nadu\",\n  \"pincode\": \"600097\",\n  \"gstNumber\": \"33ABCDE9999F1Z5\",\n  \"website\": \"https://southzone.example.com\",\n  \"description\": \"Authorized franchise partner\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/franchise/create",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "franchise", "create"]
+            }
+          }
+        },
+        {
+          "name": "UpdateFranchise (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"franchiseId\": 3,\n  \"name\": \"South Zone Franchise Updated\",\n  \"mobile\": \"9876512399\",\n  \"city\": \"Madurai\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/franchise/update",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "franchise", "update"]
+            }
+          }
+        },
+        {
+          "name": "FranchiseDetails (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"franchiseId\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/franchise/details",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "franchise", "details"]
+            }
+          }
+        },
+        {
+          "name": "GetAllFranchises (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"active\",\n  \"search\": \"South\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/franchise/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "franchise", "list"]
+            }
+          }
+        },
+        {
+          "name": "UpdateFranchiseStatus (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"franchiseId\": 3,\n  \"status\": \"inactive\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/franchise/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "franchise", "status"]
+            }
+          }
+        },
+        {
+          "name": "DeleteFranchise (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"franchiseId\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/users/franchise/delete",
+              "host": ["{{baseUrl}}"],
+              "path": ["users", "franchise", "delete"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Franchise Products Sale History",
+      "item": [
+        {
+          "name": "CreateFranchisePurchase",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"franchiseId\": 3,\n  \"purchaseDate\": \"2026-12-12\",\n  \"products\": [\n    {\n      \"productId\": 1,\n      \"variantId\": \"1\",\n      \"productName\": \"Aqua Imploder Pro 500\",\n      \"variantName\": \"500 LPH Standard\",\n      \"quantity\": 2,\n      \"unitPrice\": 40000,\n      \"totalAmount\": 80000\n    }\n  ],\n  \"subtotal\": 80000,\n  \"discountAmount\": 5000,\n  \"taxAmount\": 13500,\n  \"totalAmount\": 88500,\n  \"paidAmount\": 50000,\n  \"pendingAmount\": 38500,\n  \"paymentStatus\": \"partially_paid\",\n  \"paymentMethod\": \"bank_transfer\",\n  \"paymentDate\": \"2026-12-12\",\n  \"remarks\": \"Initial franchise stock order\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/franchise-purchases/add",
+              "host": ["{{baseUrl}}"],
+              "path": ["franchise-purchases", "add"]
+            }
+          }
+        },
+        {
+          "name": "UpdateFranchisePurchase",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"saleId\": 1,\n  \"paidAmount\": 88500,\n  \"pendingAmount\": 0,\n  \"paymentStatus\": \"paid\",\n  \"paymentMethod\": \"upi\",\n  \"paymentDate\": \"2026-12-12\",\n  \"remarks\": \"Balance settled\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/franchise-purchases/update",
+              "host": ["{{baseUrl}}"],
+              "path": ["franchise-purchases", "update"]
+            }
+          }
+        },
+        {
+          "name": "GetFranchisePurchaseDetails",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"saleId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/franchise-purchases/details",
+              "host": ["{{baseUrl}}"],
+              "path": ["franchise-purchases", "details"]
+            }
+          }
+        },
+        {
+          "name": "GetAllFranchisePurchases",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fromDate\": \"2026-12-01\",\n  \"toDate\": \"2026-12-31\",\n  \"franchiseId\": 3\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/franchise-purchases/list",
+              "host": ["{{baseUrl}}"],
+              "path": ["franchise-purchases", "list"]
+            }
+          }
+        },
+        {
+          "name": "DeleteFranchisePurchase",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"saleId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/franchise-purchases/delete",
+              "host": ["{{baseUrl}}"],
+              "path": ["franchise-purchases", "delete"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

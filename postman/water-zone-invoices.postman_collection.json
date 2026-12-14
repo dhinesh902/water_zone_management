@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Water Zone Management - Invoices API",
+    "description": "Postman collection for Invoice management endpoints (all POST, Bearer token auth).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "invoiceId", "value": "100000", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "AddInvoice",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerId\": 1,\n  \"customerName\": \"Ramesh Kumar\",\n  \"invoiceDate\": \"2026-12-03\",\n  \"invoiceType\": \"product\",\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"itemName\": \"Aqua Imploder Pro 500\",\n      \"quantity\": 1,\n      \"unitPrice\": 45000,\n      \"total\": 45000\n    }\n  ],\n  \"subTotal\": 45000,\n  \"taxPercentage\": 18,\n  \"taxAmount\": 7740,\n  \"discountType\": \"fixed\",\n  \"discountValue\": 2000,\n  \"discountAmount\": 2000,\n  \"totalAmount\": 50740,\n  \"paymentStatus\": \"unpaid\",\n  \"paymentMethod\": \"upi\",\n  \"notes\": \"Installation included\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/invoices/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["invoices", "add"]
+        }
+      }
+    },
+    {
+      "name": "EditInvoice",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"invoiceId\": 100000,\n  \"paymentStatus\": \"paid\",\n  \"paymentMethod\": \"bank_transfer\",\n  \"notes\": \"Full payment received\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/invoices/update",
+          "host": ["{{baseUrl}}"],
+          "path": ["invoices", "update"]
+        }
+      }
+    },
+    {
+      "name": "InvoiceDetails",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"invoiceId\": 100000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/invoices/details",
+          "host": ["{{baseUrl}}"],
+          "path": ["invoices", "details"]
+        }
+      }
+    },
+    {
+      "name": "GetAllInvoices",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fromDate\": \"2026-12-01\",\n  \"toDate\": \"2026-12-31\",\n  \"paymentStatus\": \"unpaid\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/invoices/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["invoices", "list"]
+        }
+      }
+    },
+    {
+      "name": "DeleteInvoice",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"invoiceId\": 100000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/invoices/delete",
+          "host": ["{{baseUrl}}"],
+          "path": ["invoices", "delete"]
+        }
+      }
+    }
+  ]
+}
