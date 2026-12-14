@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "Water Zone Management - Categories API",
+    "description": "Postman collection for Category management endpoints (all POST, Bearer token auth).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "categoryId", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "CreateCategory",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "categoryName", "value": "Water Treatment", "type": "text" },
+            { "key": "description", "value": "Commercial and residential water treatment systems", "type": "text" },
+            { "key": "categoryImage", "type": "file", "src": "" }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/categories/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["categories", "add"]
+        }
+      }
+    },
+    {
+      "name": "UpdateCategory",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "categoryId", "value": "1", "type": "text" },
+            { "key": "categoryName", "value": "Water Treatment Systems", "type": "text" },
+            { "key": "description", "value": "Updated category description", "type": "text" },
+            { "key": "categoryImage", "type": "file", "src": "" }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/categories/update",
+          "host": ["{{baseUrl}}"],
+          "path": ["categories", "update"]
+        }
+      }
+    },
+    {
+      "name": "GetAllCategory",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"search\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/categories/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["categories", "list"]
+        }
+      }
+    },
+    {
+      "name": "DeleteCategory",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"categoryId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/categories/delete",
+          "host": ["{{baseUrl}}"],
+          "path": ["categories", "delete"]
+        }
+      }
+    }
+  ]
+}

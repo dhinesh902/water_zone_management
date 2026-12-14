@@ -7,6 +7,7 @@ import { compressImageBuffer } from '../utils/imageCompressor.js';
 
 const UPLOAD_DIR = path.resolve('uploads', 'products');
 const GALLERY_UPLOAD_DIR = path.resolve('uploads', 'gallery');
+const CATEGORY_UPLOAD_DIR = path.resolve('uploads', 'categories');
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB per file
 const MAX_TOTAL_SIZE = 30 * 1024 * 1024; // 30 MB total request
 const ALLOWED_MIME_TYPES = new Set([
@@ -183,6 +184,103 @@ export const uploadProductMedia = ({ multiple = false, maxCount = 10 } = {}) => 
         } else {
           req.file = savedFiles[0];
         }
+
+        return next();
+      } catch (error) {
+        return next(error);
+      }
+    });
+  };
+};
+
+export const uploadCategoryImage = () => {
+  return (req, res, next) => {
+    const contentType = req.headers['content-type'] || '';
+
+    if (!contentType.toLowerCase().includes('multipart/form-data')) {
+      return next();
+    }
+
+    const boundaryMatch = contentType.match(/boundary=(?:"([^"]+)"|([^;\s]+))/i);
+    if (!boundaryMatch) {
+      return next(
+        new ApiError(HTTP_STATUS.BAD_REQUEST, 'Invalid multipart/form-data boundary')
+      );
+    }
+
+    const boundary = boundaryMatch[1] || boundaryMatch[2];
+    const chunks = [];
+    let totalBytes = 0;
+    let aborted = false;
+
+    req.on('data', (chunk) => {
+      if (aborted) return;
+      totalBytes += chunk.length;
+      if (totalBytes > MAX_TOTAL_SIZE) {
+        aborted = true;
+        next(new ApiError(HTTP_STATUS.BAD_REQUEST, 'Upload payload exceeds maximum size'));
+        return;
+      }
+      chunks.push(chunk);
+    });
+
+    req.on('error', (err) => {
+      if (!aborted) {
+        aborted = true;
+        next(err);
+      }
+    });
+
+    req.on('end', async () => {
+      if (aborted) return;
+
+      try {
+        const bodyBuffer = Buffer.concat(chunks);
+        const { fields, files } = parseMultipartBody(bodyBuffer, boundary);
+
+        req.body = { ...req.body, ...fields };
+
+        if (files.length === 0) {
+          return next();
+        }
+
+        if (files.length > 1) {
+          return next(new ApiError(HTTP_STATUS.BAD_REQUEST, 'Only one category image is allowed'));
+        }
+
+        const file = files[0];
+        if (!ALLOWED_MIME_TYPES.has(file.mimetype)) {
+          return next(
+            new ApiError(
+              HTTP_STATUS.BAD_REQUEST,
+              `Invalid image type (${file.mimetype}). Allowed: jpeg, jpg, png, webp, gif`
+            )
+          );
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+          return next(
+            new ApiError(HTTP_STATUS.BAD_REQUEST, `File "${file.originalName}" exceeds 5MB limit`)
+          );
+        }
+
+        const originalExt = path.extname(file.originalName).toLowerCase() || '.jpg';
+        const compressed = await compressImageBuffer(file.buffer, file.mimetype, originalExt);
+
+        fs.mkdirSync(CATEGORY_UPLOAD_DIR, { recursive: true });
+        const filename = `${Date.now()}-${crypto.randomBytes(6).toString('hex')}${compressed.ext}`;
+        const filePath = path.join(CATEGORY_UPLOAD_DIR, filename);
+
+        fs.writeFileSync(filePath, compressed.buffer);
+
+        req.file = {
+          fieldName: file.fieldName,
+          originalName: file.originalName,
+          filename,
+          mimetype: compressed.mimetype,
+          size: compressed.buffer.length,
+          url: `/uploads/categories/${filename}`,
+        };
 
         return next();
       } catch (error) {

@@ -3,7 +3,7 @@ import db from '../database/index.js';
 import HTTP_STATUS from '../constants/httpStatus.js';
 import ApiError from '../utils/ApiError.js';
 
-const { ProductModel } = db.models;
+const { ProductModel, CategoryModel } = db.models;
 
 const findProductById = async (id) => {
   const product = await ProductModel.findByPk(id);
@@ -11,6 +11,36 @@ const findProductById = async (id) => {
     throw new ApiError(HTTP_STATUS.NOT_FOUND, 'Product not found');
   }
   return product;
+};
+
+const resolveCategoryFields = async ({ categoryId, categoryName, category }, required = false) => {
+  const hasCategoryInput = Boolean(categoryId || categoryName || category);
+  if (!hasCategoryInput) {
+    if (required) {
+      throw new ApiError(HTTP_STATUS.BAD_REQUEST, 'categoryId or categoryName is required');
+    }
+    return {};
+  }
+
+  let matchedCategory = null;
+  if (categoryId) {
+    matchedCategory = await CategoryModel.findByPk(categoryId);
+  } else {
+    const targetName = (categoryName || category).trim();
+    matchedCategory = await CategoryModel.findOne({
+      where: { categoryName: targetName },
+    });
+  }
+
+  if (!matchedCategory) {
+    throw new ApiError(HTTP_STATUS.NOT_FOUND, 'Category not found');
+  }
+
+  return {
+    categoryId: matchedCategory.id,
+    categoryName: matchedCategory.categoryName,
+    category: matchedCategory.categoryName,
+  };
 };
 
 export const addProduct = async (payload) => {
@@ -21,7 +51,12 @@ export const addProduct = async (payload) => {
     throw new ApiError(HTTP_STATUS.CONFLICT, 'Product code already exists');
   }
 
-  return ProductModel.create(payload);
+  const categoryFields = await resolveCategoryFields(payload, true);
+
+  return ProductModel.create({
+    ...payload,
+    ...categoryFields,
+  });
 };
 
 export const editProduct = async (id, payload) => {
@@ -36,7 +71,12 @@ export const editProduct = async (id, payload) => {
     }
   }
 
-  await product.update(payload);
+  const categoryFields = await resolveCategoryFields(payload, false);
+
+  await product.update({
+    ...payload,
+    ...categoryFields,
+  });
   return product;
 };
 
@@ -48,14 +88,25 @@ export const deleteProduct = async (id) => {
 
 export const getProductDetails = async (id) => findProductById(id);
 
-export const getAllProducts = async ({ status, category, brand, search } = {}) => {
+export const getAllProducts = async ({
+  status,
+  categoryId,
+  categoryName,
+  category,
+  brand,
+  search,
+} = {}) => {
   const where = {};
 
   if (status) {
     where.status = status;
   }
 
-  if (category && category.trim()) {
+  if (categoryId) {
+    where.categoryId = Number(categoryId);
+  } else if (categoryName && categoryName.trim()) {
+    where.categoryName = categoryName.trim();
+  } else if (category && category.trim()) {
     where.category = category.trim();
   }
 

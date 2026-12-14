@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "Water Zone Management - Assigned Products API",
+    "description": "Postman collection for assigning products to dealers/franchises and fetching assigned products (all POST, Bearer token auth).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "assignId", "value": "1", "type": "string" },
+    { "key": "userId", "value": "2", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "AddAssignedProducts (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 2,\n  \"productIds\": [1, 2]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/assigned-products/add",
+          "host": ["{{baseUrl}}"],
+          "path": ["assigned-products", "add"]
+        }
+      }
+    },
+    {
+      "name": "EditAssignedProducts (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"assignId\": 1,\n  \"userId\": 2,\n  \"productIds\": [1, 2, 3]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/assigned-products/update",
+          "host": ["{{baseUrl}}"],
+          "path": ["assigned-products", "update"]
+        }
+      }
+    },
+    {
+      "name": "GetAllAssignings (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userType\": \"dealer\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/assigned-products/list",
+          "host": ["{{baseUrl}}"],
+          "path": ["assigned-products", "list"]
+        }
+      }
+    },
+    {
+      "name": "DeleteAssigning (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"assignId\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/assigned-products/delete",
+          "host": ["{{baseUrl}}"],
+          "path": ["assigned-products", "delete"]
+        }
+      }
+    },
+    {
+      "name": "AssignedProductsList (Dealer / Franchise Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/assigned-products/my-products",
+          "host": ["{{baseUrl}}"],
+          "path": ["assigned-products", "my-products"]
+        }
+      }
+    }
+  ]
+}

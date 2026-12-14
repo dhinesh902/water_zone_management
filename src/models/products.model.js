@@ -19,9 +19,17 @@ export default (sequelize, DataTypes) => {
         type: DataTypes.STRING(150),
         allowNull: false,
       },
+      categoryId: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+      },
+      categoryName: {
+        type: DataTypes.STRING(150),
+        allowNull: true,
+      },
       category: {
         type: DataTypes.STRING(150),
-        allowNull: false,
+        allowNull: true,
       },
       description: {
         type: DataTypes.TEXT,
@@ -87,7 +95,12 @@ export default (sequelize, DataTypes) => {
   );
 
   ProductModel.associate = (models) => {
-    // Define associations here
+    if (models.CategoryModel) {
+      ProductModel.belongsTo(models.CategoryModel, {
+        foreignKey: 'categoryId',
+        as: 'categoryDetails',
+      });
+    }
   };
 
   return ProductModel;

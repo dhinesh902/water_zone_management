@@ -36,7 +36,9 @@ export const addProductSchema = Joi.object({
   productName: Joi.string().trim().min(2).max(200).required(),
   productCode: Joi.string().trim().min(1).max(100).required(),
   brand: Joi.string().trim().min(1).max(150).required(),
-  category: Joi.string().trim().min(1).max(150).required(),
+  categoryId: Joi.number().integer().positive().optional(),
+  categoryName: Joi.string().trim().min(1).max(150).optional(),
+  category: Joi.string().trim().min(1).max(150).optional(),
   description: Joi.string().trim().required(),
   shortDescription: Joi.string().trim().optional().allow('', null),
   thumbnailImage: Joi.string().trim().max(500).optional().allow('', null),
@@ -56,6 +58,8 @@ export const editProductSchema = Joi.object({
   productName: Joi.string().trim().min(2).max(200).optional(),
   productCode: Joi.string().trim().min(1).max(100).optional(),
   brand: Joi.string().trim().min(1).max(150).optional(),
+  categoryId: Joi.number().integer().positive().optional(),
+  categoryName: Joi.string().trim().min(1).max(150).optional(),
   category: Joi.string().trim().min(1).max(150).optional(),
   description: Joi.string().trim().optional(),
   shortDescription: Joi.string().trim().optional().allow('', null),
@@ -77,6 +81,8 @@ export const productIdBodySchema = Joi.object({
 
 export const getAllProductsSchema = Joi.object({
   status: Joi.string().valid('active', 'inactive').optional().allow('', null),
+  categoryId: Joi.number().integer().positive().optional().allow('', null),
+  categoryName: Joi.string().trim().optional().allow('', null),
   category: Joi.string().trim().optional().allow('', null),
   brand: Joi.string().trim().optional().allow('', null),
   search: Joi.string().trim().optional().allow('', null),

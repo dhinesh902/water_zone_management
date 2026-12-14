@@ -13,6 +13,8 @@ import defineGalleryModel from '../models/gallery.model.js';
 import defineFranchiseProductsSaleHistoryModel from '../models/franchiseProductSales.model.js';
 import defineDealerProductsSaleHistoryModel from '../models/dealerProductSales.model.js';
 import defineContactUsModel from '../models/contactUs.model.js';
+import defineCategoryModel from '../models/categories.model.js';
+import defineAssignedProductsModel from '../models/assignedProducts.model.js';
 
 const db = {
   sequelize,
@@ -39,6 +41,8 @@ db.models.DealerProductsSaleHistoryModel = defineDealerProductsSaleHistoryModel(
   Sequelize.DataTypes
 );
 db.models.ContactUsModel = defineContactUsModel(sequelize, Sequelize.DataTypes);
+db.models.CategoryModel = defineCategoryModel(sequelize, Sequelize.DataTypes);
+db.models.AssignedProductsModel = defineAssignedProductsModel(sequelize, Sequelize.DataTypes);
 
 Object.values(db.models).forEach((model) => {
   if (typeof model.associate === 'function') {

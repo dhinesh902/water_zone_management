@@ -12,6 +12,8 @@ import galleryRoutes from './gallery.routes.js';
 import franchiseProductSalesRoutes from './franchiseProductSales.routes.js';
 import dealerProductSalesRoutes from './dealerProductSales.routes.js';
 import contactUsRoutes from './contactUs.routes.js';
+import categoriesRoutes from './categories.routes.js';
+import assignedProductsRoutes from './assignedProducts.routes.js';
 
 const router = express.Router();
 
@@ -32,5 +34,7 @@ router.use('/gallery', galleryRoutes);
 router.use('/franchise-purchases', franchiseProductSalesRoutes);
 router.use('/dealer-purchases', dealerProductSalesRoutes);
 router.use('/contact-us', contactUsRoutes);
+router.use('/categories', categoriesRoutes);
+router.use('/assigned-products', assignedProductsRoutes);
 
 export default router;
