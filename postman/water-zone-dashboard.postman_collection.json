@@ -1,0 +1,52 @@
+{
+  "info": {
+    "name": "Water Zone Management - Dashboard API",
+    "description": "Postman collection for Dashboard summary and monthly sales endpoints with yearly filtering (all POST, Bearer token auth).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "year", "value": "2026", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "DashboardData",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"year\": 2026\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/dashboard/data",
+          "host": ["{{baseUrl}}"],
+          "path": ["dashboard", "data"]
+        }
+      }
+    },
+    {
+      "name": "DashboardMonthlySales",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"year\": 2026\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/dashboard/monthly-sales",
+          "host": ["{{baseUrl}}"],
+          "path": ["dashboard", "monthly-sales"]
+        }
+      }
+    }
+  ]
+}

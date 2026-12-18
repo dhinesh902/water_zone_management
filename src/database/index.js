@@ -15,6 +15,8 @@ import defineDealerProductsSaleHistoryModel from '../models/dealerProductSales.m
 import defineContactUsModel from '../models/contactUs.model.js';
 import defineCategoryModel from '../models/categories.model.js';
 import defineAssignedProductsModel from '../models/assignedProducts.model.js';
+import defineAMCContractModel from '../models/amcContracts.model.js';
+import defineExpiryAMCModel from '../models/expiryAmc.model.js';
 
 const db = {
   sequelize,
@@ -43,6 +45,8 @@ db.models.DealerProductsSaleHistoryModel = defineDealerProductsSaleHistoryModel(
 db.models.ContactUsModel = defineContactUsModel(sequelize, Sequelize.DataTypes);
 db.models.CategoryModel = defineCategoryModel(sequelize, Sequelize.DataTypes);
 db.models.AssignedProductsModel = defineAssignedProductsModel(sequelize, Sequelize.DataTypes);
+db.models.AMCContractModel = defineAMCContractModel(sequelize, Sequelize.DataTypes);
+db.models.ExpiryAMCModel = defineExpiryAMCModel(sequelize, Sequelize.DataTypes);
 
 Object.values(db.models).forEach((model) => {
   if (typeof model.associate === 'function') {

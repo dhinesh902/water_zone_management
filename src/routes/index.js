@@ -14,6 +14,8 @@ import dealerProductSalesRoutes from './dealerProductSales.routes.js';
 import contactUsRoutes from './contactUs.routes.js';
 import categoriesRoutes from './categories.routes.js';
 import assignedProductsRoutes from './assignedProducts.routes.js';
+import amcContractsRoutes from './amcContracts.routes.js';
+import dashboardRoutes from './dashboard.routes.js';
 
 const router = express.Router();
 
@@ -36,5 +38,7 @@ router.use('/dealer-purchases', dealerProductSalesRoutes);
 router.use('/contact-us', contactUsRoutes);
 router.use('/categories', categoriesRoutes);
 router.use('/assigned-products', assignedProductsRoutes);
+router.use('/amc', amcContractsRoutes);
+router.use('/dashboard', dashboardRoutes);
 
 export default router;
