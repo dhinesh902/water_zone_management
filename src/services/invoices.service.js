@@ -1,4 +1,4 @@
-import { Op } from 'sequelize';
+import { Op, Sequelize } from 'sequelize';
 import db from '../database/index.js';
 import HTTP_STATUS from '../constants/httpStatus.js';
 import ApiError from '../utils/ApiError.js';
@@ -106,6 +106,28 @@ export const getAllInvoices = async (
   if (paymentStatus) {
     where.paymentStatus = paymentStatus;
   }
+
+  return InvoiceModel.findAll({
+    where,
+    order: [
+      ['invoiceDate', 'DESC'],
+      ['createdAt', 'DESC'],
+    ],
+  });
+};
+
+export const searchInvoice = async ({ invoiceId, search } = {}, userId) => {
+  const term = String(invoiceId ?? search ?? '').trim();
+  const where = term
+    ? {
+        userId,
+        [Op.and]: [
+          Sequelize.where(Sequelize.cast(Sequelize.col('id'), 'CHAR'), {
+            [Op.like]: `%${term}%`,
+          }),
+        ],
+      }
+    : { userId };
 
   return InvoiceModel.findAll({
     where,

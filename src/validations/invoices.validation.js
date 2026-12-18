@@ -87,3 +87,14 @@ export const getAllInvoicesSchema = Joi.object({
     .optional()
     .allow('', null),
 });
+
+export const searchInvoiceSchema = Joi.object({
+  invoiceId: Joi.alternatives()
+    .try(Joi.number().integer().positive(), Joi.string().trim().pattern(/^\d+$/))
+    .optional()
+    .allow('', null),
+  search: Joi.alternatives()
+    .try(Joi.number().integer().positive(), Joi.string().trim().pattern(/^\d+$/))
+    .optional()
+    .allow('', null),
+});

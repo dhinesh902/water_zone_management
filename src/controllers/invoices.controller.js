@@ -50,3 +50,10 @@ export const GetAllInvoices = asyncHandler(async (req, res) => {
     .status(HTTP_STATUS.OK)
     .json(new ApiResponse(HTTP_STATUS.OK, invoices, 'Invoices fetched successfully'));
 });
+
+export const SearchInvoice = asyncHandler(async (req, res) => {
+  const invoices = await invoicesService.searchInvoice(req.body, req.user.userId);
+  return res
+    .status(HTTP_STATUS.OK)
+    .json(new ApiResponse(HTTP_STATUS.OK, invoices, 'Invoices searched successfully'));
+});

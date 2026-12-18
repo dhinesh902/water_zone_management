@@ -7,6 +7,7 @@ import {
   DeleteInvoice,
   InvoiceDetails,
   GetAllInvoices,
+  SearchInvoice,
 } from '../controllers/invoices.controller.js';
 import {
   optionalInvoiceIdParamSchema,
@@ -14,6 +15,7 @@ import {
   editInvoiceSchema,
   invoiceIdBodySchema,
   getAllInvoicesSchema,
+  searchInvoiceSchema,
 } from '../validations/invoices.validation.js';
 
 const router = express.Router();
@@ -41,5 +43,6 @@ router.post(
   InvoiceDetails
 );
 router.post('/list', validate(getAllInvoicesSchema), GetAllInvoices);
+router.post('/search', validate(searchInvoiceSchema), SearchInvoice);
 
 export default router;
